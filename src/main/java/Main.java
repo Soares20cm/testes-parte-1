@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) {
@@ -23,9 +22,7 @@ public class Main {
             return;
         }
 
-        List<Pessoa> apenasMulheres = todasAsPessoas.stream()
-            .filter(pessoa -> pessoa.getSexo().equalsIgnoreCase("Feminino"))
-            .collect(Collectors.toList());
+        List<Pessoa> apenasMulheres = PessoaService.filtrarMulheres(todasAsPessoas);
 
         System.out.println();
         System.out.println("--- Lista de Mulheres ---");
